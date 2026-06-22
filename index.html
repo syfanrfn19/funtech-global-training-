@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FunTech Explorers — Tutor Training Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#F0EDFF;min-height:100vh;padding:0}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.75rem;background:rgba(255,255,255,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.8);position:sticky;top:0;z-index:100}
+.nav-left{display:flex;align-items:center;gap:10px}
+.nav-icon{width:34px;height:34px;background:linear-gradient(135deg,#7C3AED,#6C47FF);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-title{font-size:16px;font-weight:700;color:#1a1a1a}
+.nav-pill{background:#EDE9FF;color:#6C47FF;font-size:12px;font-weight:600;padding:4px 12px;border-radius:20px}
+
+/* HERO */
+.hero{text-align:center;padding:3.5rem 1.5rem 2rem}
+.hero-emoji{font-size:64px;margin-bottom:1rem;display:block;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;color:#1a1a1a;letter-spacing:-0.03em;margin-bottom:.5rem}
+.hero h1 span{color:#6C47FF}
+.hero-sub{font-size:16px;color:#666;max-width:400px;margin:0 auto 2rem;line-height:1.6}
+.hero-stats{display:inline-flex;gap:0;background:white;border-radius:20px;padding:.625rem;box-shadow:0 2px 16px rgba(108,71,255,0.1)}
+.stat{padding:.5rem 1.25rem;text-align:center}
+.stat:not(:last-child){border-right:1px solid #f0f0f0}
+.stat-num{font-size:20px;font-weight:800;color:#6C47FF}
+.stat-label{font-size:11px;color:#999;margin-top:1px}
+
+/* GRID SECTION */
+.section{padding:1rem 1.25rem 4rem;max-width:900px;margin:0 auto}
+.section-label{font-size:12px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:.8px;margin-bottom:1rem;padding-left:.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+
+/* APP CARD */
+.app-card{border-radius:24px;padding:1.25rem 1.1rem 1.1rem;cursor:pointer;transition:transform .18s cubic-bezier(.4,0,.2,1),box-shadow .18s;text-decoration:none;display:block}
+.app-card:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 16px 40px rgba(0,0,0,0.12)}
+.app-card:active{transform:scale(0.97)}
+.app-icon-wrap{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:.75rem;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+.app-region{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;opacity:.6;margin-bottom:2px}
+.app-name{font-size:15px;font-weight:700;line-height:1.2;margin-bottom:3px}
+.app-course{font-size:11px;opacity:.65;margin-bottom:.625rem;line-height:1.3}
+.app-pills{display:flex;gap:5px;flex-wrap:wrap}
+.pill{font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px}
+.app-arrow{display:flex;align-items:center;justify-content:space-between;margin-top:.875rem;padding-top:.625rem;border-top:1px solid rgba(0,0,0,0.07)}
+.app-arrow-label{font-size:12px;font-weight:600;opacity:.7}
+.app-arrow-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+
+/* REGION COLORS */
+.r-ind{background:#FFF3E0}
+.r-ind .app-icon-wrap{background:#FF9800}
+.r-ind .app-region,.r-ind .app-name{color:#BF360C}
+.r-ind .app-course{color:#E65100}
+.r-ind .pill{background:#FFE0B2;color:#BF360C}
+.r-ind .app-arrow-icon{background:#FF9800;color:#fff}
+
+.r-tur{background:#FCE4EC}
+.r-tur .app-icon-wrap{background:#E91E63}
+.r-tur .app-region,.r-tur .app-name{color:#880E4F}
+.r-tur .app-course{color:#AD1457}
+.r-tur .pill{background:#F8BBD9;color:#880E4F}
+.r-tur .app-arrow-icon{background:#E91E63;color:#fff}
+
+.r-pol{background:#E8F5E9}
+.r-pol .app-icon-wrap{background:#43A047}
+.r-pol .app-region,.r-pol .app-name{color:#1B5E20}
+.r-pol .app-course{color:#2E7D32}
+.r-pol .pill{background:#C8E6C9;color:#1B5E20}
+.r-pol .app-arrow-icon{background:#43A047;color:#fff}
+
+.r-ita{background:#FFFDE7}
+.r-ita .app-icon-wrap{background:#FFC107}
+.r-ita .app-region,.r-ita .app-name{color:#E65100}
+.r-ita .app-course{color:#F57F17}
+.r-ita .pill{background:#FFF9C4;color:#E65100}
+.r-ita .app-arrow-icon{background:#FFC107;color:#fff}
+
+.r-lat{background:#E3F2FD}
+.r-lat .app-icon-wrap{background:#1E88E5}
+.r-lat .app-region,.r-lat .app-name{color:#0D47A1}
+.r-lat .app-course{color:#1565C0}
+.r-lat .pill{background:#BBDEFB;color:#0D47A1}
+.r-lat .app-arrow-icon{background:#1E88E5;color:#fff}
+
+.r-bra{background:#EDE7F6}
+.r-bra .app-icon-wrap{background:#7E57C2}
+.r-bra .app-region,.r-bra .app-name{color:#311B92}
+.r-bra .app-course{color:#4527A0}
+.r-bra .pill{background:#D1C4E9;color:#311B92}
+.r-bra .app-arrow-icon{background:#7E57C2;color:#fff}
+
+.r-uk{background:#F3E5F5}
+.r-uk .app-icon-wrap{background:#AB47BC}
+.r-uk .app-region,.r-uk .app-name{color:#4A148C}
+.r-uk .app-course{color:#6A1B9A}
+.r-uk .pill{background:#E1BEE7;color:#4A148C}
+.r-uk .app-arrow-icon{background:#AB47BC;color:#fff}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem 1rem;font-size:13px;color:#aaa}
+footer strong{color:#888}
+
+/* COMING SOON OVERLAY */
+.soon{position:relative;opacity:.55}
+.soon::after{content:'Coming soon';position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.55);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;letter-spacing:.3px}
+
+@media(max-width:480px){
+  .hero{padding:2.5rem 1rem 1.5rem}
+  .hero-emoji{font-size:52px}
+  .hero-stats{flex-wrap:wrap;gap:0}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  nav{padding:.875rem 1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="nav-icon">🚀</div>
+    <span class="nav-title">FunTech Training</span>
+  </div>
+  <div class="nav-pill">Tutor Portal</div>
+</nav>
+
+<div class="hero">
+  <span class="hero-emoji">🌍</span>
+  <h1>FunTech <span>Explorers</span></h1>
+  <p class="hero-sub">Pilih regionmu untuk mulai tutor training — modul, materi, dan kuis ada di dalamnya!</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Regions</div></div>
+    <div class="stat"><div class="stat-num">5–7</div><div class="stat-label">Student age</div></div>
+    <div class="stat"><div class="stat-num">8–20</div><div class="stat-label">Modules</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Select your region</div>
+  <div class="grid">
+
+    <a class="app-card r-ind" href="https://syfanrfn19.github.io/funtech-training-indonesia">
+      <div class="app-icon-wrap">🇮🇩</div>
+      <div class="app-region">Asia Pacific</div>
+      <div class="app-name">Indonesia</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">8 modules</span>
+        <span class="pill">ID / EN</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-tur" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🇹🇷</div>
+      <div class="app-region">MENA / TUR</div>
+      <div class="app-name">Turkey</div>
+      <div class="app-course">Bilim Kaşifleri</div>
+      <div class="app-pills">
+        <span class="pill">8 modules</span>
+        <span class="pill">Turkish</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-pol" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🇵🇱</div>
+      <div class="app-region">EU — Europe</div>
+      <div class="app-name">Poland</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">8 modules</span>
+        <span class="pill">Polish</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-ita" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🇮🇹</div>
+      <div class="app-region">EU — Europe</div>
+      <div class="app-name">Italy</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">8 modules</span>
+        <span class="pill">Italian</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-lat" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🌎</div>
+      <div class="app-region">Latin America</div>
+      <div class="app-name">LATAM</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">10 modules</span>
+        <span class="pill">Spanish</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-bra" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🇧🇷</div>
+      <div class="app-region">Latin America</div>
+      <div class="app-name">Brazil</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">20 modules</span>
+        <span class="pill">Portuguese</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+    <a class="app-card r-uk" href="#" onclick="soon(event)">
+      <div class="app-icon-wrap">🇬🇧</div>
+      <div class="app-region">Europe</div>
+      <div class="app-name">United Kingdom</div>
+      <div class="app-course">FunTech Explorers</div>
+      <div class="app-pills">
+        <span class="pill">10 modules</span>
+        <span class="pill">English</span>
+      </div>
+      <div class="app-arrow">
+        <span class="app-arrow-label">Start</span>
+        <span class="app-arrow-icon">→</span>
+      </div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <strong>Kodland · FunTech Explorers</strong> — Global Tutor Training Portal
+</footer>
+
+<script>
+function soon(e){
+  e.preventDefault();
+  const card = e.currentTarget;
+  const name = card.querySelector('.app-name').textContent;
+  card.style.transform='scale(0.96)';
+  setTimeout(()=>card.style.transform='',200);
+  const toast = document.createElement('div');
+  toast.textContent = name + ' training coming soon! 🚀';
+  toast.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;font-weight:500;z-index:999;font-family:Inter,sans-serif;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.2)';
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),2500);
+}
+</script>
+</body>
+</html>
